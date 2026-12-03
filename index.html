@@ -3,10 +3,10 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Vector: a lightweight IDE for working with coding agents (Claude Code, Codex, Cursor)</title>
-  <meta name="description" content="Vector is a lightweight IDE for working with coding agents like Claude Code, Codex, and Cursor. Work in tabs, comment on anything, and explore without losing your place.">
-  <meta property="og:title" content="Vector: a lightweight IDE for working with coding agents">
-  <meta property="og:description" content="Vector is a lightweight IDE for working with coding agents like Claude Code, Codex, and Cursor. Work in tabs, comment on anything, and explore without losing your place.">
+  <title>Vector | An IDE for working with coding agents</title>
+  <meta name="description" content="Vector is a macOS workspace for coding agents. Bring your own agents and tools, organize work your way, and explore side threads without losing your place.">
+  <meta property="og:title" content="Vector | An IDE for working with coding agents">
+  <meta property="og:description" content="Vector is a macOS workspace for coding agents. Bring your own agents and tools, organize work your way, and explore side threads without losing your place.">
   <meta name="theme-color" content="#0b0c0e">
   <link rel="icon" type="image/png" href="assets/favicon.png">
   <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
@@ -14,8 +14,6 @@
     <style>
     :root {
       --bg: #0a0b0e;
-      --surface: #111318;
-      --surface-2: #14171c;
       --edge: #262b34;
       --line: rgb(255 255 255 / 0.08);
       --ink: #f3f4f6;
@@ -25,7 +23,6 @@
       --blue-ink: #a9c3ff;
       --action: rgb(36 108 224);
       --grad: linear-gradient(95deg, #9cc0ff 0%, #5b95ff 50%, #4d8bff 100%);
-      --wall: radial-gradient(ellipse 60% 60% at 92% 106%, rgb(59 130 246 / 0.38), transparent 70%), radial-gradient(ellipse 50% 50% at 4% -6%, rgb(150 140 255 / 0.18), transparent 70%), linear-gradient(170deg, #232938 0%, #151925 45%, #0c0e15 100%);
       --mono: ui-monospace, "SF Mono", Menlo, monospace;
       --out-soft: cubic-bezier(0.22, 1, 0.36, 1);
       --spring-soft: linear(0, 0.0224, 0.0789, 0.1562, 0.2444, 0.3363, 0.427, 0.5128, 0.5919, 0.6629, 0.7255, 0.7798, 0.826, 0.8648, 0.897, 0.9232, 0.9443, 0.961, 0.9741, 0.9841, 0.9915, 0.997, 1.0008, 1.0034, 1.005, 1.0059, 1.0063, 1.0062, 1.006, 1.0055, 1.005, 1.0044, 1.0038, 1.0033, 1.0028, 1.0023, 1);
@@ -155,10 +152,12 @@
       padding: 52px 0 0;
     }
     h1, h2, h3 { margin: 0; font-weight: 700; line-height: 1.04; letter-spacing: -0.03em; text-wrap: balance; }
-    h1 { font-size: clamp(44px, 8vw, 88px); letter-spacing: -0.04em; line-height: 1; }
+    h1 { margin-inline: auto; font-size: clamp(39px, 6.1vw, 76px); letter-spacing: -0.055em; line-height: 1; }
     em { font-style: normal; background: var(--grad); -webkit-background-clip: text; background-clip: text; color: transparent; }
+    h1 em { display: block; padding-bottom: .08em; }
     .lede {
-      margin: 22px 0 0;
+      max-width: 64ch;
+      margin: 22px auto 0;
       color: var(--ink-2);
       font-size: clamp(18px, 2vw, 21px);
       line-height: 1.5;
@@ -173,21 +172,10 @@
     }
     .hero .meta { margin: 8px 0 0; }
     .price-line { margin: 18px 0 0; color: var(--ink-2); font-size: 17px; text-wrap: pretty; }
-    .price-line strong { color: var(--ink); font-weight: 600; }
-    .price-line a { color: var(--blue-ink); font-weight: 550; text-decoration: underline; text-underline-offset: 3px; }
-    .price-line a:hover { color: var(--ink); }
 
-    /* A wall: the dark slate that sits behind every product shot */
-    .wall {
-      position: relative;
-      overflow: hidden;
-      border-radius: 28px;
-      background: var(--wall);
-      box-shadow: inset 0 1px rgb(255 255 255 / 0.1), 0 0 0 1px rgb(255 255 255 / 0.06), 0 40px 80px -30px rgb(0 0 0 / 0.7);
-    }
     /* The screenshot is the bare window with transparent rounded corners,
        so the shadow is drawn here and follows them */
-    .hero-demo { padding-top: 36px; }
+    .hero-demo { max-width: 980px; margin-inline: auto; padding-top: 36px; }
     .hero-demo img {
       display: block;
       width: 100%;
@@ -196,40 +184,59 @@
     }
 
     /* Sections */
-    section { padding: clamp(64px, 9vw, 96px) 0 0; }
-    .sec-head { text-align: center; max-width: 720px; margin: 0 auto 8px; }
+    .landing-section {
+      border-top: 1px solid var(--edge);
+      padding-block: clamp(48px, 7vw, 84px);
+    }
+    .hero-demo + .landing-section { margin-top: clamp(48px, 7vw, 84px); }
+    .sec-head { text-align: center; max-width: 760px; margin: 0 auto; }
+    .sec-head + * { margin-top: 30px; }
     .eyebrow { margin: 0 0 14px; color: var(--ink-3); font-size: 13px; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; }
     h2 { font-size: clamp(34px, 5vw, 58px); letter-spacing: -0.035em; }
-    .sec-head p { margin: 16px 0 0; color: var(--ink-2); font-size: 18px; text-wrap: pretty; }
-
-    /* Product moments */
-    .features { padding-top: clamp(24px, 5vw, 48px); }
-    .story {
-      display: grid;
-      grid-template-columns: minmax(0, 5fr) minmax(0, 6fr);
-      align-items: center;
-      gap: clamp(24px, 5vw, 56px);
-      padding: clamp(32px, 6vw, 56px) 0;
+    .sec-head p { margin: 16px 0 0; color: var(--ink-2); font-size: 18px; text-wrap: balance; }
+    .sec-head .eyebrow { margin: 0 0 14px; color: var(--blue-ink); font-size: 13px; }
+    .sec-head .status-badge {
+      display: inline-block;
+      padding: 6px 14px;
+      border: 1px solid rgb(103 151 255 / 0.4);
+      border-radius: 999px;
+      background: rgb(103 151 255 / 0.14);
+      color: #d7e4ff;
+      font-size: 14px;
+      font-weight: 700;
     }
-    .story.flip { grid-template-columns: minmax(0, 6fr) minmax(0, 5fr); }
-    .story.flip .story-text { order: 2; }
-    .story-text { max-width: 64ch; }
-    .story h2 { font-size: clamp(28px, 3.6vw, 44px); margin: 0 0 14px; line-height: 1.08; }
-    .story p { margin: 0; color: var(--ink-2); font-size: 18px; text-wrap: pretty; }
-    .story-text ul { margin: 18px 0 0; padding: 0; list-style: none; color: var(--ink-2); font-size: 16px; }
-    .story-text li { padding-left: 20px; position: relative; }
-    .story-text li + li { margin-top: 8px; }
-    .story-text li::before { content: ""; position: absolute; left: 2px; top: 0.75em; width: 8px; height: 1px; background: var(--blue); }
-    .story-capture { padding: clamp(16px, 3vw, 28px); font-size: 15px; border-radius: 24px; }
-    .story-capture img { display: block; width: 100%; height: auto; border-radius: 12px; box-shadow: 0 0 0 1px rgb(255 255 255 / 0.08), 0 20px 40px -16px rgb(0 0 0 / 0.6); }
+    .hero .meta { font-family: inherit; }
+    .tangent-demo { margin-inline: 0; margin-bottom: 0; }
+    .tangent-demo img { display: block; width: 100%; height: auto; border-radius: 12px; border: 1px solid var(--line); }
+    .tangent-steps {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      list-style: none;
+      padding: 0;
+      margin: 22px 0 0;
+      gap: 20px;
+      counter-reset: tangent;
+    }
+    .tangent-steps li { position: relative; padding: 14px 0 0 35px; border-top: 1px solid var(--edge); }
+    .tangent-steps li::before {
+      counter-increment: tangent;
+      content: "0" counter(tangent);
+      position: absolute;
+      left: 0;
+      top: 18px;
+      color: var(--blue-ink);
+      font: 12px var(--mono);
+    }
+    .tangent-steps strong { display: block; }
+    .tangent-steps span { display: block; margin-top: 4px; color: var(--ink-2); font-size: 15px; }
+    .ownership .cards { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+    .ownership .card { border-radius: 16px; }
+    .ownership .card h3 { text-wrap: wrap; }
 
-    .harness-cards { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }
-    .harness-card { padding: 16px; border: 1px solid var(--edge); border-radius: 14px; background: var(--surface-2); }
-    .harness-card b { display: block; font-size: 18px; }
-    .harness-card span { display: block; margin-top: 4px; color: var(--ink-3); font-size: 14px; line-height: 1.4; }
+    .pricing-detail { max-width: 640px; margin-inline: auto; text-align: center; }
+    .pricing-detail .price-line { margin-top: 16px; }
 
-    /* Cards: small things, and the answers */
-    .cards { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; margin-top: 48px; }
+    .cards { display: grid; gap: 16px; }
     .card {
       padding: 24px;
       border-radius: 22px;
@@ -239,20 +246,9 @@
     }
     .card h3 { font-size: 19px; letter-spacing: -0.015em; line-height: 1.25; }
     .card p { margin: 8px 0 0; color: var(--ink-2); font-size: 15.5px; text-wrap: pretty; }
-    .card p a { color: var(--blue-ink); text-decoration: underline; text-underline-offset: 3px; }
-    .card p a:hover { color: var(--ink); }
-
-    /* Closing */
-    .closing { padding-top: clamp(64px, 9vw, 96px); }
-    .closing .wall { text-align: center; padding: clamp(48px, 8vw, 88px) 24px; }
-    .closing img { width: 60px; height: 60px; filter: drop-shadow(0 8px 24px rgb(36 108 224 / 0.45)); }
-    .closing h2 { margin: 24px auto 30px; max-width: 14em; }
-    .closing .meta { margin: 18px 0 0; }
-
     footer {
       display: flex;
       justify-content: space-between;
-      margin-top: 72px;
       padding: 22px 0 32px;
       border-top: 1px solid var(--line);
       color: var(--ink-3);
@@ -262,15 +258,22 @@
     footer .links { display: flex; gap: 24px; }
 
     @media (max-width: 760px) {
-      .story, .story.flip { grid-template-columns: 1fr; }
-      .story.flip .story-text { order: 0; }
-      .harness-cards { grid-template-columns: 1fr; }
-      .cards { grid-template-columns: 1fr; margin-top: 32px; }
+      .ownership .cards { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+      .tangent-steps { grid-template-columns: 1fr; gap: 12px; }
+      .tangent-steps li { padding-top: 10px; }
+      .tangent-steps li::before { top: 14px; }
       .bar { grid-template-columns: 1fr auto; }
       .nav { display: none; }
       header.hero { padding-top: 28px; }
       .cta { flex-direction: column; gap: 12px; }
       footer { flex-wrap: wrap; gap: 12px 24px; }
+    }
+    @media (max-width: 420px) {
+      .ownership .cards { grid-template-columns: 1fr; }
+      .wrap, .bar { width: calc(100% - 32px); }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
     }
   </style>
 </head>
@@ -280,7 +283,7 @@
     <nav class="bar" aria-label="Main">
       <a class="brand" href="/"><img src="assets/vector-icon.png" alt="">Vector</a>
       <div class="nav">
-        <a href="#how-it-works">How it works</a>
+        <a href="#how-it-works">Side threads</a>
         <a href="#pricing">Pricing</a>
         <a href="https://github.com/ahuth/vector-issues/issues">Feedback</a>
       </div>
@@ -293,111 +296,71 @@
     </nav>
   </div>
 
-  <div class="wrap">
+  <main class="wrap">
     <header class="hero">
       <h1>An IDE for working with <em>coding agents.</em></h1>
-      <p class="lede">A lightweight, tab-based workspace for Claude Code, Codex, and Cursor. Organize your tasks, discuss agent output, and explore without losing your place. Bring your own subscriptions.</p>
+      <p class="lede">A lightweight workspace for Claude Code, Codex, Cursor, and other coding agents. Organize tasks, conversations, code, and previews in tabs.</p>
       <div class="cta">
         <a class="button" href="https://github.com/ahuth/vector-issues/releases/latest" data-umami-event="download" data-umami-event-location="hero">
           <svg viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M11.2 8.4c0-1.6 1.3-2.3 1.4-2.4-.8-1.1-1.9-1.3-2.3-1.3-1-.1-1.9.6-2.4.6-.5 0-1.3-.6-2.1-.5-1.1 0-2.1.6-2.6 1.6-1.1 1.9-.3 4.8.8 6.3.5.8 1.1 1.6 1.9 1.6.8 0 1.1-.5 2-.5s1.2.5 2 .5c.8 0 1.4-.8 1.9-1.5.6-.9.8-1.7.8-1.8 0 0-1.4-.6-1.4-2.6ZM9.7 3.7c.4-.5.7-1.2.6-1.9-.6 0-1.4.4-1.8.9-.4.5-.7 1.2-.6 1.8.7.1 1.4-.3 1.8-.8Z"/></svg>
           Try free for 14 days
         </a>
       </div>
-      <p class="price-line"><strong>No credit card required.</strong> $99 for a perpetual license with one year of updates. <a href="https://buy.polar.sh/polar_cl_ZveaNcNd44yFuZqyPicM4IWfrRyyNiPYZdXpn4WUebr" data-umami-event="buy" data-umami-event-location="hero">Buy a license</a></p>
-      <p class="meta">macOS 13+ on Apple silicon</p>
+      <p class="meta">No credit card required. macOS 13+ on Apple silicon.</p>
     </header>
 
-    <section class="hero-demo" aria-label="Inside Vector">
-      <div>
-        <picture>
-          <source type="image/avif"
-            srcset="assets/demo-800.avif 800w, assets/demo-1200.avif 1200w, assets/demo-1600.avif 1600w, assets/demo-2400.avif 2400w"
-            sizes="(min-width: 1128px) 1080px, calc(100vw - 48px)">
-          <img src="assets/demo-1600.png" width="1600" height="1136"
-            alt="Vector with a chat in one tab group and an HTML checkout preview and Agents tab in another, alongside Active, Todo and Archived workspaces">
-        </picture>
-      </div>
-    </section>
+    <div class="hero-demo">
+      <img src="assets/demo-1600.png" width="1600" height="1136" fetchpriority="high"
+        alt="Vector with a chat in one tab group and an HTML checkout preview and Agents tab in another, alongside Active, Todo and Archived workspaces">
+    </div>
 
-    <section class="features" id="how-it-works" aria-label="Working with agents in Vector">
-      <article class="story">
-        <div class="story-text">
-          <p class="eyebrow">Tabs</p>
-          <h2>Work in <em>tabs.</em></h2>
-          <p>Conversations, previews, documents, web pages, and code changes, side by side in tab groups. Arrange your work around the task, rather than the limitations of a chat interface.</p>
-          <ul>
-            <li>See changed files and per-file diffs, including work agents do in their own git worktrees and through shell commands</li>
-            <li>Hand work to background agents and watch them in the Agents tab</li>
-            <li>Keep tasks in Active, Todo, and Archived workspaces, and jump to any of them with ⌘P</li>
-          </ul>
-        </div>
-        <div class="story-capture wall">
-          <img src="assets/tabs.png" width="1208" height="388" loading="lazy"
-            alt="Two tab groups side by side. On the left, a chat tab titled “Add wallet checkout”. On the right, a checkout.html preview tab next to an Agents tab.">
-        </div>
-      </article>
-
-      <article class="story flip">
-        <div class="story-text">
-          <p class="eyebrow">Comments</p>
-          <h2>Comment on <em>anything.</em></h2>
-          <p>Give agents feedback directly on the thing you’re discussing, instead of describing it in another prompt. Select any passage and comment on it, like comments in a doc.</p>
-        </div>
-        <div class="story-capture wall">
-          <img src="assets/checkout-feedback.png" width="1290" height="705" loading="lazy"
-            alt="The line “Keep the card form as a fallback.” is selected in the agent’s reply, with a comment box open beneath it reading “Can we label this option ‘Pay by card’?”">
-        </div>
-      </article>
-
-      <article class="story">
-        <div class="story-text">
-          <p class="eyebrow">Threads</p>
-          <h2>Explore <em>without losing your place.</em></h2>
-          <p>Ask questions, investigate alternatives, and pursue tangents without derailing your main conversation. Each one gets its own thread beside the main one. The agent answers there, and the discussion carries back into the main conversation.</p>
-        </div>
-        <div class="story-capture wall">
-          <img src="assets/checkout-side-conversation.png" width="1160" height="365" loading="lazy"
-            alt="A side conversation opened from the line “Keep the card form as a fallback.” sits beside the main chat, where the agent answers what happens if a customer cancels the wallet sheet.">
-        </div>
-      </article>
-
-      <article class="story flip">
-        <div class="story-text">
-          <p class="eyebrow">Providers</p>
-          <h2>Bring your own <em>subscription.</em></h2>
-          <p>Vector uses the Claude, Codex, and Cursor CLIs you already have installed, with your accounts, configuration, skills, and MCP servers. It doesn’t resell tokens.</p>
-        </div>
-        <div class="story-capture wall">
-          <div class="harness-cards">
-            <div class="harness-card"><b>Claude Code</b><span>Your CLI and login</span></div>
-            <div class="harness-card"><b>Codex</b><span>Your CLI and login</span></div>
-            <div class="harness-card"><b>Cursor</b><span>Your CLI and login</span></div>
-          </div>
-        </div>
-      </article>
-    </section>
-
-    <section id="pricing" aria-label="Good to know">
+    <section class="landing-section ownership" aria-labelledby="ownership-title">
       <div class="sec-head">
-        <p class="eyebrow">Good to know</p>
-        <h2>14 days free. <em>Then $99 a year.</em></h2>
+        <h2 id="ownership-title">Your engineering environment <em>belongs to you.</em></h2>
       </div>
       <div class="cards">
-        <div class="card"><h3>14 days free, then $99 a year</h3><p>Try Vector free for 14 days, with no credit card. A license is $99 per year and includes a year of updates. If you don’t renew, Vector keeps working and you stay on the version you have. You still pay your agent providers as you do today. <a href="https://buy.polar.sh/polar_cl_ZveaNcNd44yFuZqyPicM4IWfrRyyNiPYZdXpn4WUebr" data-umami-event="buy" data-umami-event-location="pricing">Buy a license</a></p></div>
-        <div class="card"><h3>macOS, Apple silicon</h3><p>Requires macOS 13 or later. Other platforms aren’t available yet.</p></div>
-        <div class="card"><h3>Works with what you have</h3><p>If the agent CLI runs in your terminal, Vector can use it.</p></div>
+        <article class="card"><h3>Bring your own agents</h3><p>Work with Claude Code, Codex, Cursor, or another agent CLI. Choose your models and providers using your own accounts.</p></article>
+        <article class="card"><h3>Bring your own tools</h3><p>Keep using your existing CLI setup, skills, and MCP servers alongside Vector.</p></article>
+        <article class="card"><h3>Work your way</h3><p>Arrange tabs and layouts around your work. Coordinate agents using the workflow that suits you.</p></article>
+        <article class="card"><h3>Keep what you buy</h3><p>Your license is perpetual. Keep using your version of Vector even if you stop paying for updates.</p></article>
       </div>
     </section>
 
-    <section class="closing">
-      <div class="wall">
-        <img src="assets/vector-icon.png" alt="">
-        <h2>Your agents deserve <em>more than a terminal.</em></h2>
-        <a class="button" href="https://github.com/ahuth/vector-issues/releases/latest" data-umami-event="download" data-umami-event-location="footer">
-          <svg viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M11.2 8.4c0-1.6 1.3-2.3 1.4-2.4-.8-1.1-1.9-1.3-2.3-1.3-1-.1-1.9.6-2.4.6-.5 0-1.3-.6-2.1-.5-1.1 0-2.1.6-2.6 1.6-1.1 1.9-.3 4.8.8 6.3.5.8 1.1 1.6 1.9 1.6.8 0 1.1-.5 2-.5s1.2.5 2 .5c.8 0 1.4-.8 1.9-1.5.6-.9.8-1.7.8-1.8 0 0-1.4-.6-1.4-2.6ZM9.7 3.7c.4-.5.7-1.2.6-1.9-.6 0-1.4.4-1.8.9-.4.5-.7 1.2-.6 1.8.7.1 1.4-.3 1.8-.8Z"/></svg>
-          Download for macOS
-        </a>
-        <p class="meta">Free for 14 days, no credit card. Then $99 per year for updates.</p>
+    <section class="landing-section" id="how-it-works" aria-labelledby="tangent-title">
+      <div class="sec-head">
+        <h2 id="tangent-title">Explore <em>without losing your place.</em></h2>
+        <p>Start a side thread from agent output, an HTML page, a Markdown preview, or code. Follow the question in its own conversation, then share what you learned with the original agent.</p>
+      </div>
+      <figure class="tangent-demo">
+        <img src="assets/checkout-side-conversation.png" width="1160" height="365" loading="lazy"
+          alt="The main checkout conversation stays open on the left while a side thread on the right explores what happens when a customer cancels the wallet payment sheet.">
+        <figcaption>
+          <ol class="tangent-steps">
+            <li><strong>Start from the detail</strong><span>Select what you want to discuss and open a side thread.</span></li>
+            <li><strong>Follow the question</strong><span>Ask follow-ups or explore alternatives in the thread.</span></li>
+            <li><strong>Bring the answer back</strong><span>Share what you learned with the original agent so it can use it in the main conversation.</span></li>
+          </ol>
+        </figcaption>
+      </figure>
+    </section>
+
+    <section class="landing-section" aria-labelledby="remote-title">
+      <div class="sec-head">
+        <p class="eyebrow status-badge">Coming soon</p>
+        <h2 id="remote-title">Work <em>from anywhere.</em></h2>
+        <p>Remote sessions are in development. You’ll be able to start a session from your Mac, run your agents on another machine, and work with them in Vector as if they were running locally.</p>
+      </div>
+    </section>
+
+    <section class="landing-section" id="pricing" aria-labelledby="price-title">
+      <div class="sec-head">
+        <p class="eyebrow">Pricing</p>
+        <h2 id="price-title">14 days free. <em>Then $99.</em></h2>
+        <p>A perpetual license includes one year of updates. Renew for another year of updates or keep using the version you have.</p>
+      </div>
+      <div class="pricing-detail">
+        <a class="button" href="https://buy.polar.sh/polar_cl_ZveaNcNd44yFuZqyPicM4IWfrRyyNiPYZdXpn4WUebr" data-umami-event="buy" data-umami-event-location="pricing">Buy a license</a>
+        <p class="price-line">Requires macOS 13 or later on Apple silicon. Agent accounts are billed separately by your providers.</p>
       </div>
     </section>
 
@@ -408,7 +371,7 @@
         <a href="https://github.com/ahuth/vector-issues/issues">Report an issue</a>
       </span>
     </footer>
-  </div>
+  </main>
 
   <script>
     // A slowly turning vector field: scattered strokes, mostly pointing right,
